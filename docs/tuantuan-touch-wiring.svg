@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000" role="img" aria-labelledby="title desc">
+  <title id="title">小智 ESP32-S3-CAM 到 TTP223 的三线接线示意</title>
+  <desc id="desc">红线三点三伏到 VCC，蓝线 G48 到 IO，黑线地到 GND。底板外侧焊孔必须先断电测通；G48 需要触摸固件停用状态灯。</desc>
+  <defs>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #172b40; }
+      .title { font-size: 40px; font-weight: 700; }
+      .sub { font-size: 23px; }
+      .section { font-size: 27px; font-weight: 700; }
+      .label { font-size: 23px; font-weight: 700; }
+      .small { font-size: 19px; }
+      .onboard { fill: #f4f8fb; }
+      .onboard-red { fill: #ffaaaa; }
+      .onboard-blue { fill: #a7edff; }
+      .pin { fill: #f8fafc; stroke: #8ca1b5; stroke-width: 2; }
+      .red { fill: #d54242; }
+      .blue { fill: #008fba; }
+      .dark { fill: #243443; }
+    </style>
+  </defs>
+  <rect width="1500" height="1000" fill="#f5f8fc"/>
+  <rect x="24" y="20" width="1452" height="115" rx="20" fill="white"/>
+  <text x="50" y="75" class="title">小智 ESP32-S3-CAM → TTP223 三线接线图</text>
+  <text x="50" y="112" class="sub">主板直接插紧底板；线焊在测通后的底板焊孔，不再使用增高排母</text>
+
+  <rect x="35" y="155" width="635" height="690" rx="18" fill="white" stroke="#d4dee8" stroke-width="2"/>
+  <text x="60" y="198" class="section">① CAM 主板丝印定位</text>
+  <text x="60" y="228" class="small">摄像头在上，USB-C 在下；G48 位于 G45 与 G47 之间</text>
+  <rect x="116" y="252" width="432" height="520" rx="22" fill="#182f36" stroke="#0b1d23" stroke-width="5"/>
+  <rect x="235" y="281" width="192" height="96" rx="12" fill="#bdc9cc"/>
+  <circle cx="331" cy="329" r="30" fill="#253943" stroke="#ebf2f5" stroke-width="8"/>
+  <text x="263" y="411" font-size="22" class="onboard">GOOUUU ESP32-S3-CAM</text>
+  <rect x="202" y="735" width="115" height="55" rx="8" fill="#b7c4cc"/>
+  <rect x="351" y="735" width="115" height="55" rx="8" fill="#b7c4cc"/>
+  <text x="265" y="817" class="small">USB-C / TTL</text>
+
+  <circle cx="114" cy="285" r="14" class="pin"/>
+  <circle cx="550" cy="602" r="14" class="pin"/>
+  <circle cx="550" cy="721" r="14" class="pin"/>
+  <text x="139" y="293" class="label onboard-red">3V3：左排最上方</text>
+  <text x="442" y="594" class="label onboard-blue">G48</text>
+  <text x="334" y="711" class="label onboard">GND：右排最下方</text>
+  <circle cx="550" cy="559" r="8" fill="#a9b6bc"/>
+  <circle cx="550" cy="641" r="8" fill="#a9b6bc"/>
+  <text x="563" y="565" class="small">G45</text>
+  <text x="563" y="646" class="small">G47</text>
+
+  <rect x="720" y="155" width="745" height="690" rx="18" fill="white" stroke="#d4dee8" stroke-width="2"/>
+  <text x="745" y="198" class="section">② TTP223 模块按丝印接线</text>
+  <text x="745" y="229" class="small">一体式 2.54 mm 三孔母头，直接插 TTP223 原排针</text>
+  <text x="745" y="255" class="small">按模块 IO / VCC / GND 丝印对齐，不按插头朝向猜测</text>
+  <rect x="1010" y="282" width="350" height="365" rx="16" fill="#087ba2" stroke="#055575" stroke-width="5"/>
+  <circle cx="1166" cy="460" r="98" fill="none" stroke="#d2e9f5" stroke-width="8"/>
+  <circle cx="1166" cy="460" r="61" fill="none" stroke="#d2e9f5" stroke-width="8"/>
+  <circle cx="1166" cy="460" r="25" fill="none" stroke="#d2e9f5" stroke-width="8"/>
+  <text x="1082" y="321" font-size="24" class="onboard">TTP223 触摸板</text>
+  <circle cx="1010" cy="365" r="12" fill="#008fba" stroke="white" stroke-width="3"/>
+  <circle cx="1010" cy="535" r="12" fill="#d54242" stroke="white" stroke-width="3"/>
+  <circle cx="1010" cy="606" r="12" fill="#243443" stroke="white" stroke-width="3"/>
+  <text x="1035" y="373" class="label onboard">IO / OUT</text>
+  <text x="1035" y="544" class="label onboard">VCC</text>
+  <text x="1035" y="615" class="label onboard">GND</text>
+
+  <path d="M 100 285 L 75 285 L 75 247 L 770 247 L 770 535 L 998 535" fill="none" stroke="#d54242" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M 564 602 L 730 602 L 730 365 L 998 365" fill="none" stroke="#008fba" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M 564 721 L 790 721 L 790 606 L 998 606" fill="none" stroke="#243443" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="799" y="332" width="112" height="48" rx="9" fill="#e3f5fa" stroke="#008fba" stroke-width="3"/>
+  <text x="825" y="363" class="label blue">1 kΩ</text>
+  <text x="806" y="510" class="label red">红线：3V3 → VCC</text>
+  <text x="805" y="411" class="label blue">蓝线：G48 → IO</text>
+  <text x="809" y="687" class="label dark">黑线：GND → GND</text>
+
+  <rect x="35" y="865" width="1430" height="110" rx="18" fill="#fff3e5" stroke="#eab673" stroke-width="2"/>
+  <text x="60" y="905" class="label">焊点选择：先断电拔下主板，用万用表确认底板外侧孔与对应母座导通，再焊到外侧孔。</text>
+  <text x="60" y="943" class="label red">接 G48 前：必须先烧入停用 GPIO48 状态灯的触摸固件。5V、锂电池座、屏幕插座均不接。</text>
+</svg>

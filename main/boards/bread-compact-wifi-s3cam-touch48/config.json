@@ -1,0 +1,14 @@
+{
+    "type": "bread-compact-wifi-s3cam-touch48",
+    "target": "esp32s3",
+    "builds": [
+        {
+            "name": "bread-compact-wifi-s3cam-touch48",
+            "sdkconfig_append": [
+                "CONFIG_BOARD_TYPE_BREAD_COMPACT_WIFI_CAM_TOUCH48=y",
+                "CONFIG_LCD_ST7789_240X320=y",
+                "CONFIG_USE_DEFAULT_MESSAGE_STYLE=y"
+            ]
+        }
+    ]
+}
