@@ -77,14 +77,15 @@ bash scripts/build-tuantuan.sh
 
 ## 烧录与验收
 
-### 直接烧录随包固件
+### 直接烧录仓库内的触摸固件
 
 烧录前，先将板子的原固件完整备份到电脑并确认备份为 16777216 字节（16 MiB）。
 
-随附 `firmware/` 是本项目为当前板型编出来的固件。换唤醒词时要同时更新应用和资源分区，请执行完整烧录命令。进入这个目录后，先检查文件校验值。加载 ESP-IDF v6.1 环境的终端已经有 esptool，可直接运行以下命令。将串口换成实际设备。
+仓库保留 `firmware/tuantuan-touch48-flash.zip`，内含触摸板型的应用、表情资源、分区表和校验文件。首次烧录或换唤醒词时，解压后执行完整烧录命令；将串口换成实际设备。
 
 ```bash
-cd firmware
+python3 -m zipfile -e firmware/tuantuan-touch48-flash.zip firmware
+cd firmware/touch48
 sha256sum -c SHA256SUMS
 python -m esptool --chip esp32s3 --port /dev/ttyUSB0 --baud 460800 write-flash @flash_args
 ```
@@ -101,10 +102,10 @@ python -m pip install 'esptool>=5,<6'
 
 ### 自行编译后烧录
 
-下列命令会烧录当前构建及匹配的资源和分区。先核对板型，再把串口替换成实际设备，例如 `/dev/ttyUSB0` 或 `/dev/ttyUSB0`。
+下列命令构建并烧录 GPIO48 触摸板型及匹配的资源。先核对板型，再把串口替换成实际设备。
 
 ```bash
-bash scripts/build-tuantuan.sh -p /dev/ttyUSB0 flash monitor
+bash scripts/build-tuantuan-touch48.sh -p /dev/ttyUSB0 flash monitor
 ```
 
 1. 启动后确认画面是横屏，并在待机十几秒内看到自然眨眼和视线移动。
@@ -112,6 +113,7 @@ bash scripts/build-tuantuan.sh -p /dev/ttyUSB0 flash monitor
 3. 连续对话几轮，检查聆听、等待和播报表情是否随交流切换，声音是否正常。
 4. 结束对话后确认表情回到待机。如果使用相机预览，检查预览结束后双眼恢复。
 5. 连接 Wi-Fi 后重启至少两次，确认双眼和四个唤醒词仍保留；串口版本应为 `2.5.3.1`。
+6. 待命时双摸进入三关节奏游戏，依次模仿 1、2、3 下，检查关卡、得分和倒计时；长摸退出，语音唤醒时游戏让出画面。
 6. 首次使用仍需按屏幕和语音提示配网、激活。已保存且可连接的 Wi-Fi 可能直接重连，无需重新配网。
 
 编译与主机验证结果见 `VALIDATION.md`。编译和模拟测试不能替代实体板上的收音、播报、屏幕与唤醒率验收。
